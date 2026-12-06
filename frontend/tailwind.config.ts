@@ -8,7 +8,7 @@ export default {
         teal: { 400: "#2dd4bf", 500: "#14b8a6" },
         ink: { DEFAULT: "#e6edf7", dim: "#93a4bf" },
       },
-      fontFamily: { sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"], mono: ["var(--font-mono)", "ui-monospace"] },
+      fontFamily: { sans: ["Segoe UI", "ui-sans-serif", "system-ui", "sans-serif"], mono: ["Consolas", "ui-monospace", "monospace"] },
     },
   },
   plugins: [],

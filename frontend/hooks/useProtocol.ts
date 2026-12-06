@@ -1,5 +1,6 @@
 "use client";
-import { useReadContracts, useReadContract } from "wagmi";
+import { useReadContract } from "wagmi";
+import { useReadContracts } from "@/lib/reads";
 import { addr } from "@/lib/config";
 import { poolAbi, treasuryAbi, pmAbi, oracleAbi } from "@/lib/abis";
 

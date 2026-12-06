@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { useAccount, useReadContracts } from "wagmi";
+import { useAccount } from "wagmi";
+import { useReadContracts } from "@/lib/reads";
 import { parseUnits } from "viem";
 import { addr } from "@/lib/config";
 import { poolAbi, usdcAbi } from "@/lib/abis";
