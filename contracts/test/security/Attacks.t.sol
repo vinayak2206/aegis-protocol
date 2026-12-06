@@ -182,8 +182,9 @@ contract AttacksTest is AegisBase {
         treasury.pause();
         vm.prank(guardian);
         treasury.pause();
+        bytes32 adminRole = treasury.DEFAULT_ADMIN_ROLE();
         vm.prank(guardian);
-        vm.expectRevert(_acUnauth(guardian, treasury.DEFAULT_ADMIN_ROLE())); // guardian can pause, never unpause
+        vm.expectRevert(_acUnauth(guardian, adminRole)); // guardian can pause, never unpause
         treasury.unpause();
         vm.prank(admin);
         treasury.unpause();

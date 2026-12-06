@@ -61,8 +61,9 @@ contract StressTest is AegisBase {
         _deposit(lp2, 50_000e6);
         vm.warp(block.timestamp + 1 days + 1);
         // LP1 (100k) can exit fully: 150k NAV - 100k = 50k still >= 25k required
+        uint256 lp1Shares = pool.balanceOf(lp1);
         vm.prank(lp1);
-        pool.redeem(pool.balanceOf(lp1), lp1, lp1);
+        pool.redeem(lp1Shares, lp1, lp1);
         // LP2 now tries to exit everything: only NAV - 25k is free
         uint256 requested = pool.convertToAssets(pool.balanceOf(lp2));
         uint256 allowed = pool.maxWithdraw(lp2);
