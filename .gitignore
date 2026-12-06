@@ -1,0 +1,8 @@
+out/
+cache/
+lib/
+node_modules/
+.next/
+.env
+.env.local
+broadcast/

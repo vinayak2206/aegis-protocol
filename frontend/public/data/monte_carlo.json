@@ -1,0 +1,122 @@
+[
+  {
+    "liquidity": 20000,
+    "p_true": 0.02,
+    "mean_return": 0.5684142,
+    "median_return": 0.5585500000000001,
+    "p5_return": 0.010250000000000092,
+    "prob_lp_loss": 0.0245,
+    "mean_max_drawdown": 0.14396907840655235,
+    "rejected_purchase_share": 0.8357605128205128
+  },
+  {
+    "liquidity": 20000,
+    "p_true": 0.05,
+    "mean_return": 0.1585807,
+    "median_return": 0.24520000000000008,
+    "p5_return": -0.34565,
+    "prob_lp_loss": 0.2685,
+    "mean_max_drawdown": 0.27618794194399193,
+    "rejected_purchase_share": 0.859464358974359
+  },
+  {
+    "liquidity": 20000,
+    "p_true": 0.08,
+    "mean_return": -0.14466515,
+    "median_return": -0.18430000000000002,
+    "p5_return": -0.6435500000000001,
+    "prob_lp_loss": 0.6175,
+    "mean_max_drawdown": 0.3981884030311633,
+    "rejected_purchase_share": 0.8792988461538461
+  },
+  {
+    "liquidity": 20000,
+    "p_true": 0.12,
+    "mean_return": -0.42041425,
+    "median_return": -0.46604999999999996,
+    "p5_return": -0.7718,
+    "prob_lp_loss": 0.8695,
+    "mean_max_drawdown": 0.5486984282140941,
+    "rejected_purchase_share": 0.899723717948718
+  },
+  {
+    "liquidity": 100000,
+    "p_true": 0.02,
+    "mean_return": 0.59007937,
+    "median_return": 0.5729500000000001,
+    "p5_return": 0.012229999999999963,
+    "prob_lp_loss": 0.0135,
+    "mean_max_drawdown": 0.13383317186141086,
+    "rejected_purchase_share": 0.17480141025641024
+  },
+  {
+    "liquidity": 100000,
+    "p_true": 0.05,
+    "mean_return": 0.162751845,
+    "median_return": 0.25798999999999994,
+    "p5_return": -0.34868,
+    "prob_lp_loss": 0.268,
+    "mean_max_drawdown": 0.27996855021635897,
+    "rejected_purchase_share": 0.2874350641025641
+  },
+  {
+    "liquidity": 100000,
+    "p_true": 0.08,
+    "mean_return": -0.15305985,
+    "median_return": -0.18696999999999997,
+    "p5_return": -0.65859,
+    "prob_lp_loss": 0.624,
+    "mean_max_drawdown": 0.40593623710633775,
+    "rejected_purchase_share": 0.3884160256410256
+  },
+  {
+    "liquidity": 100000,
+    "p_true": 0.12,
+    "mean_return": -0.44389128,
+    "median_return": -0.47504,
+    "p5_return": -0.78028,
+    "prob_lp_loss": 0.8955,
+    "mean_max_drawdown": 0.5650447686065224,
+    "rejected_purchase_share": 0.4938276923076923
+  },
+  {
+    "liquidity": 500000,
+    "p_true": 0.02,
+    "mean_return": 0.14259000000000005,
+    "median_return": 0.14280000000000004,
+    "p5_return": 0.02279999999999993,
+    "prob_lp_loss": 0.0165,
+    "mean_max_drawdown": 0.039114416729787396,
+    "rejected_purchase_share": 0.0
+  },
+  {
+    "liquidity": 500000,
+    "p_true": 0.05,
+    "mean_return": 0.04704,
+    "median_return": 0.08279999999999998,
+    "p5_return": -0.09719999999999995,
+    "prob_lp_loss": 0.2655,
+    "mean_max_drawdown": 0.0875454235531089,
+    "rejected_purchase_share": 0.0
+  },
+  {
+    "liquidity": 500000,
+    "p_true": 0.08,
+    "mean_return": -0.048810000000000006,
+    "median_return": -0.03720000000000001,
+    "p5_return": -0.2772,
+    "prob_lp_loss": 0.62,
+    "mean_max_drawdown": 0.1424458486282449,
+    "rejected_purchase_share": 0.0
+  },
+  {
+    "liquidity": 500000,
+    "p_true": 0.12,
+    "mean_return": -0.170431075,
+    "median_return": -0.1572,
+    "p5_return": -0.3972,
+    "prob_lp_loss": 0.8765,
+    "mean_max_drawdown": 0.22982130015667523,
+    "rejected_purchase_share": 1.1217948717948719e-05
+  }
+]
