@@ -1,0 +1,186 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/security/Attacks.t.sol:ReentrancyAttackTest
+[PASS] test_reentrancy_duringPayout_isBlocked() (gas: 1019582)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 9.10ms (2.31ms CPU time)
+
+Ran 7 tests for test/integration/Lifecycle.t.sol:LifecycleTest
+[PASS] test_dispute_flow_resolvedAsNotTriggered() (gas: 852958)
+[PASS] test_emergencyVoid_byGuardian_beforeFinal() (gas: 717160)
+[PASS] test_lp_canExitAfterResolution() (gas: 778860)
+[PASS] test_multipleSimultaneousClaims_poolStaysSolvent() (gas: 8608471)
+[PASS] test_notTriggered_premiumBecomesLPRevenue() (gas: 830827)
+[PASS] test_oracleOffline_voidsAndRefundsPremium() (gas: 812679)
+[PASS] test_triggered_payout_endToEnd() (gas: 975503)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 16.76ms (14.47ms CPU time)
+
+Ran 6 tests for test/unit/PremiumCalculator.t.sol:PremiumCalculatorTest
+[PASS] testFuzz_quote_bounds(uint256,uint256) (runs: 512, μ: 24777, ~: 24830)
+Logs:
+  Bound result 590596284
+  Bound result 20810684
+
+[PASS] testFuzz_quote_monotonicInCoverage(uint256,uint256) (runs: 512, μ: 34564, ~: 34610)
+Logs:
+  Bound result 590596284
+  Bound result 981571151
+
+[PASS] test_quote_matchesDocumentedExample() (gas: 17247)
+[PASS] test_quote_rejectsBadCoverage() (gas: 45360)
+[PASS] test_setParams_enforcesBounds() (gas: 129822)
+[PASS] test_setParams_unauthorizedReverts() (gas: 39939)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 17.57ms (23.03ms CPU time)
+
+Ran 5 tests for test/stress/Stress.t.sol:StressTest
+[PASS] test_stress_compromisedReporter_withAndWithoutDispute() (gas: 911030)
+[PASS] test_stress_gasProfile() (gas: 1098003)
+Logs:
+  gas deposit/buy/report 123462 448005 110081
+
+[PASS] test_stress_lowLiquidity_purchaseRejected() (gas: 922368)
+[PASS] test_stress_maxExposure_allTrigger() (gas: 9211418)
+Logs:
+  max-exposure NAV before/after 81300000000 100000000000
+
+[PASS] test_stress_withdrawalPressure_highUtilization() (gas: 6782679)
+Logs:
+  LP2 requested 50000000000
+  LP2 allowed 25000000000
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 18.11ms (21.14ms CPU time)
+
+Ran 20 tests for test/security/Attacks.t.sol:AttacksTest
+[PASS] test_attack_buyAfterEventStart() (gas: 60700)
+[PASS] test_attack_buyOnClosedOrUnknownEvent() (gas: 60316)
+[PASS] test_attack_duplicateClaim() (gas: 901567)
+[PASS] test_attack_exitBeforeLoss_blockedWhileReportOpen() (gas: 817748)
+[PASS] test_attack_finalizeBeforeDisputeWindow() (gas: 151531)
+[PASS] test_attack_finalizedIsImmutable() (gas: 334824)
+[PASS] test_attack_forgeSettlementCalls() (gas: 511695)
+[PASS] test_attack_jitLiquidityBlockedByLock() (gas: 813851)
+[PASS] test_attack_lockBypassViaTransfer() (gas: 213241)
+[PASS] test_attack_lockGriefing() (gas: 58978)
+[PASS] test_attack_paramTampering() (gas: 104240)
+[PASS] test_attack_pauseControls() (gas: 150841)
+[PASS] test_attack_reportTimingEnforced() (gas: 81475)
+[PASS] test_attack_secondReportRejected() (gas: 156081)
+[PASS] test_attack_settleBeforeFinal() (gas: 511214)
+[PASS] test_attack_treasuryTheft() (gas: 504882)
+[PASS] test_attack_unauthorizedReport() (gas: 40636)
+[PASS] test_attack_withdrawalRun() (gas: 6389749)
+[PASS] test_compromisedReporter_pauseBlocksFinalize() (gas: 202945)
+[PASS] test_pause_blocksIntake_butClaimsStillPay() (gas: 975727)
+Suite result: ok. 20 passed; 0 failed; 0 skipped; finished in 23.83ms (18.42ms CPU time)
+
+Ran 10 tests for test/unit/RiskPool.t.sol:RiskPoolTest
+[PASS] test_deposit_issuesShares() (gas: 46014)
+[PASS] test_inflationAttack_doesNotStealFromVictim() (gas: 2750888)
+[PASS] test_purchase_afterCutoff_reverts() (gas: 62947)
+[PASS] test_purchase_reservesFullCoverage_andSplitsPremium() (gas: 501646)
+[PASS] test_purchase_revertsOverPerEventCap() (gas: 6474375)
+[PASS] test_purchase_revertsOverUtilizationCap() (gas: 25083193)
+[PASS] test_purchase_slippageGuard() (gas: 71431)
+[PASS] test_unauthorized_hooks_revert() (gas: 129309)
+[PASS] test_withdraw_blockedDuringDepositLock() (gas: 53300)
+[PASS] test_withdraw_restrictedByReservedLiabilities() (gas: 6377406)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 23.64ms (25.19ms CPU time)
+
+Ran 1 test for test/invariant/Invariants.t.sol:InvariantsTest
+[PASS]
+InvariantsTest invariants:
+[PASS] invariant_alwaysSolvent
+[PASS] invariant_cashEqualsNavPlusOwed
+[PASS] invariant_pendingPayoutsFunded
+[PASS] invariant_utilizationCapHolds
+ InvariantsTest invariants (runs: 256, calls: 12800, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | buy            | 1554  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 1556  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | finalize       | 1621  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | report         | 1586  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | settle         | 1635  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | voidUnreported | 1612  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | warp           | 1578  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | withdraw       | 1658  | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 13000000
+  Bound result 1000003
+  Bound result 121600
+  Bound result 990007201
+  Bound result 22835854239
+  Bound result 32319221191
+  Bound result 31536000
+  Bound result 40000
+  Bound result 199999980
+  Bound result 990000105
+  Bound result 1300000
+  Bound result 49999259201
+  Bound result 991300001
+  Bound result 240
+  Bound result 200000000
+  Bound result 990000100
+  Bound result 39360876611
+  Bound result 8000
+  Bound result 49999259201
+  Bound result 2001
+  Bound result 49999000663
+  Bound result 100000000
+  Bound result 103247716
+  Bound result 64000
+  Bound result 1300000
+  Bound result 1001000000
+  Bound result 1001000000
+  Bound result 10999999
+  Bound result 5
+  Bound result 11212159843
+  Bound result 990172801
+  Bound result 49999086401
+  Bound result 49999009001
+  Bound result 999
+  Bound result 1000003
+  Bound result 49999013001
+  Bound result 162648883
+  Bound result 1000000000
+  Bound result 29598538685
+  Bound result 4
+  Bound result 24314682126
+  Bound result 990000105
+  Bound result 187000000
+  Bound result 2001
+  Bound result 86400
+  Bound result 6400
+  Bound result 30759364360
+  Bound result 65536
+  Bound result 200000000
+  Bound result 1000000000
+  Bound result 2001
+  Bound result 142400
+  Bound result 49999000241
+  Bound result 1000000
+  Bound result 109566
+  Bound result 50000
+  Bound result 49999000011
+  Bound result 9672
+  Bound result 2177
+  Bound result 240
+  Bound result 1
+  Bound result 990050002
+  Bound result 49999000412
+  Bound result 990001801
+  Bound result 49999006016
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.04s (2.03s CPU time)
+
+Ran 7 test suites in 2.04s (2.15s CPU time): 50 tests passed, 0 failed, 0 skipped (50 total tests)

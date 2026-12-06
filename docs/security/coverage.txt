@@ -1,0 +1,146 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 64 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.56s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/unit/RiskPool.t.sol:11:5:
+   |
+11 |     function test_deposit_issuesShares() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Analysing contracts...
+Running tests...
+
+Ran 1 test for test/security/Attacks.t.sol:ReentrancyAttackTest
+[PASS] test_reentrancy_duringPayout_isBlocked() (gas: 1068200)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 9.41ms (3.86ms CPU time)
+
+Ran 7 tests for test/integration/Lifecycle.t.sol:LifecycleTest
+[PASS] test_dispute_flow_resolvedAsNotTriggered() (gas: 899890)
+[PASS] test_emergencyVoid_byGuardian_beforeFinal() (gas: 761038)
+[PASS] test_lp_canExitAfterResolution() (gas: 820807)
+[PASS] test_multipleSimultaneousClaims_poolStaysSolvent() (gas: 9284273)
+[PASS] test_notTriggered_premiumBecomesLPRevenue() (gas: 877749)
+[PASS] test_oracleOffline_voidsAndRefundsPremium() (gas: 862168)
+[PASS] test_triggered_payout_endToEnd() (gas: 1041257)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 36.27ms (48.34ms CPU time)
+
+Ran 5 tests for test/stress/Stress.t.sol:StressTest
+[PASS] test_stress_compromisedReporter_withAndWithoutDispute() (gas: 956220)
+[PASS] test_stress_gasProfile() (gas: 1154953)
+[PASS] test_stress_lowLiquidity_purchaseRejected() (gas: 975552)
+[PASS] test_stress_maxExposure_allTrigger() (gas: 9945486)
+[PASS] test_stress_withdrawalPressure_highUtilization() (gas: 7256154)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 41.74ms (75.84ms CPU time)
+
+Ran 6 tests for test/unit/PremiumCalculator.t.sol:PremiumCalculatorTest
+[PASS] testFuzz_quote_bounds(uint256,uint256) (runs: 512, μ: 33703, ~: 34439)
+[PASS] testFuzz_quote_monotonicInCoverage(uint256,uint256) (runs: 512, μ: 49591, ~: 49841)
+[PASS] test_quote_matchesDocumentedExample() (gas: 22546)
+[PASS] test_quote_rejectsBadCoverage() (gas: 54087)
+[PASS] test_setParams_enforcesBounds() (gas: 140002)
+[PASS] test_setParams_unauthorizedReverts() (gas: 42551)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 44.77ms (79.80ms CPU time)
+
+Ran 20 tests for test/security/Attacks.t.sol:AttacksTest
+[PASS] test_attack_buyAfterEventStart() (gas: 66176)
+[PASS] test_attack_buyOnClosedOrUnknownEvent() (gas: 64957)
+[PASS] test_attack_duplicateClaim() (gas: 950697)
+[PASS] test_attack_exitBeforeLoss_blockedWhileReportOpen() (gas: 862619)
+[PASS] test_attack_finalizeBeforeDisputeWindow() (gas: 155567)
+[PASS] test_attack_finalizedIsImmutable() (gas: 350778)
+[PASS] test_attack_forgeSettlementCalls() (gas: 536441)
+[PASS] test_attack_jitLiquidityBlockedByLock() (gas: 852643)
+[PASS] test_attack_lockBypassViaTransfer() (gas: 224482)
+[PASS] test_attack_lockGriefing() (gas: 62245)
+[PASS] test_attack_paramTampering() (gas: 110823)
+[PASS] test_attack_pauseControls() (gas: 154326)
+[PASS] test_attack_reportTimingEnforced() (gas: 86147)
+[PASS] test_attack_secondReportRejected() (gas: 161765)
+[PASS] test_attack_settleBeforeFinal() (gas: 539070)
+[PASS] test_attack_treasuryTheft() (gas: 528459)
+[PASS] test_attack_unauthorizedReport() (gas: 42918)
+[PASS] test_attack_withdrawalRun() (gas: 6823985)
+[PASS] test_compromisedReporter_pauseBlocksFinalize() (gas: 207442)
+[PASS] test_pause_blocksIntake_butClaimsStillPay() (gas: 1026844)
+Suite result: ok. 20 passed; 0 failed; 0 skipped; finished in 55.34ms (96.62ms CPU time)
+
+Ran 10 tests for test/unit/RiskPool.t.sol:RiskPoolTest
+[PASS] test_deposit_issuesShares() (gas: 52431)
+[PASS] test_inflationAttack_doesNotStealFromVictim() (gas: 4294253)
+[PASS] test_purchase_afterCutoff_reverts() (gas: 68152)
+[PASS] test_purchase_reservesFullCoverage_andSplitsPremium() (gas: 531301)
+[PASS] test_purchase_revertsOverPerEventCap() (gas: 6910656)
+[PASS] test_purchase_revertsOverUtilizationCap() (gas: 26802938)
+[PASS] test_purchase_slippageGuard() (gas: 81955)
+[PASS] test_unauthorized_hooks_revert() (gas: 137215)
+[PASS] test_withdraw_blockedDuringDepositLock() (gas: 57731)
+[PASS] test_withdraw_restrictedByReservedLiabilities() (gas: 6817072)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 54.95ms (79.04ms CPU time)
+
+Ran 1 test for test/invariant/Invariants.t.sol:InvariantsTest
+[PASS]
+InvariantsTest invariants:
+[PASS] invariant_alwaysSolvent
+[PASS] invariant_cashEqualsNavPlusOwed
+[PASS] invariant_pendingPayoutsFunded
+[PASS] invariant_utilizationCapHolds
+ InvariantsTest invariants (runs: 256, calls: 12800, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | buy            | 1607  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 1544  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | finalize       | 1600  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | report         | 1660  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | settle         | 1573  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | voidUnreported | 1586  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | warp           | 1584  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | withdraw       | 1646  | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.05s (6.04s CPU time)
+
+Ran 7 test suites in 6.06s (6.30s CPU time): 50 tests passed, 0 failed, 0 skipped (50 total tests)
+
+╭---------------------------------+------------------+------------------+----------------+----------------╮
+| File                            | % Lines          | % Statements     | % Branches     | % Funcs        |
++=========================================================================================================+
+| script/Deploy.s.sol             | 0.00% (0/50)     | 0.00% (0/62)     | 0.00% (0/1)    | 0.00% (0/1)    |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| script/Seed.s.sol               | 0.00% (0/15)     | 0.00% (0/20)     | N/A (0/0)      | 0.00% (0/1)    |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/AegisTreasury.sol           | 68.42% (13/19)   | 47.06% (8/17)    | 0.00% (0/1)    | 83.33% (5/6)   |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/ClaimSettlement.sol         | 100.00% (32/32)  | 96.97% (32/33)   | 92.31% (12/13) | 100.00% (3/3)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/OracleManager.sol           | 89.41% (76/85)   | 84.38% (81/96)   | 50.00% (10/20) | 81.25% (13/16) |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/PolicyManager.sol           | 94.44% (34/36)   | 90.00% (36/40)   | 57.14% (4/7)   | 83.33% (5/6)   |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/PremiumCalculator.sol       | 100.00% (21/21)  | 92.31% (36/39)   | 50.00% (3/6)   | 100.00% (3/3)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/RiskPool.sol                | 95.74% (90/94)   | 94.53% (121/128) | 71.43% (20/28) | 90.91% (20/22) |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/interfaces/IAegis.sol       | 100.00% (7/7)    | 85.71% (6/7)     | 66.67% (2/3)   | 100.00% (3/3)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/mocks/MockHookUSDC.sol      | 100.00% (4/4)    | 100.00% (5/5)    | 100.00% (2/2)  | 100.00% (1/1)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| src/mocks/MockUSDC.sol          | 100.00% (5/5)    | 100.00% (2/2)    | N/A (0/0)      | 100.00% (3/3)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| test/Base.t.sol                 | 100.00% (53/53)  | 100.00% (48/48)  | 100.00% (2/2)  | 100.00% (6/6)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| test/invariant/Invariants.t.sol | 100.00% (39/39)  | 100.00% (37/37)  | 100.00% (8/8)  | 100.00% (9/9)  |
+|---------------------------------+------------------+------------------+----------------+----------------|
+| Total                           | 81.30% (374/460) | 77.15% (412/534) | 69.23% (63/91) | 88.75% (71/80) |
+╰---------------------------------+------------------+------------------+----------------+----------------╯

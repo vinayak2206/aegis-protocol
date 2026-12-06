@@ -1,0 +1,92 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/invariant/Invariants.t.sol:InvariantsTest
+[PASS]
+InvariantsTest invariants:
+[PASS] invariant_alwaysSolvent
+[PASS] invariant_cashEqualsNavPlusOwed
+[PASS] invariant_pendingPayoutsFunded
+[PASS] invariant_utilizationCapHolds
+ InvariantsTest invariants (runs: 256, calls: 12800, reverts: 0)
+
+╭----------+----------------+-------+---------+----------╮
+| Contract | Selector       | Calls | Reverts | Discards |
++========================================================+
+| Handler  | buy            | 1542  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | deposit        | 1595  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | finalize       | 1607  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | report         | 1572  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | settle         | 1597  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | voidUnreported | 1620  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | warp           | 1616  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | withdraw       | 1651  | 0       | 0        |
+╰----------+----------------+-------+---------+----------╯
+
+Logs:
+  Bound result 990604801
+  Bound result 10000001
+  Bound result 49999000005
+  Bound result 49999001381
+  Bound result 10000000
+  Bound result 8000
+  Bound result 100
+  Bound result 719189674
+  Bound result 2000
+  Bound result 49999003601
+  Bound result 6400
+  Bound result 2
+  Bound result 545678087
+  Bound result 49999007317
+  Bound result 86400
+  Bound result 10000001
+  Bound result 991000001
+  Bound result 309258926
+  Bound result 1980
+  Bound result 49999010001
+  Bound result 49999000927
+  Bound result 10000000
+  Bound result 3
+  Bound result 50000000000
+  Bound result 14399270871
+  Bound result 49999000241
+  Bound result 13000
+  Bound result 2
+  Bound result 990172801
+  Bound result 2
+  Bound result 240
+  Bound result 990001279
+  Bound result 40000000000
+  Bound result 10000001
+  Bound result 3041954472
+  Bound result 44272283661
+  Bound result 7633025971
+  Bound result 86400
+  Bound result 990005001
+  Bound result 599999940
+  Bound result 49999000007
+  Bound result 49999050001
+  Bound result 10
+  Bound result 49999009769
+  Bound result 826074472
+  Bound result 992592001
+  Bound result 49999001001
+  Bound result 10513
+  Bound result 10000
+  Bound result 49999000011
+  Bound result 36507209554
+  Bound result 30000
+  Bound result 50000000000
+  Bound result 86400
+  Bound result 106390
+  Bound result 12968
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.04s (2.03s CPU time)
+
+Ran 1 test suite in 2.04s (2.04s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
