@@ -1,6 +1,6 @@
 out/
 cache/
-lib/
+/contracts/lib/
 node_modules/
 .next/
 .env
