@@ -1,0 +1,14 @@
+# Example GitHub Actions workflow (not active). To use it, copy to .github/workflows/ci.yml; pushing workflow files needs a
+# token with the "workflow" scope. It assumes contracts/foundry.toml uses solc_version = "0.8.24" and libs installed by setup.sh.
+name: contracts
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: ./scripts/setup.sh
+      - run: cd contracts && forge build --sizes
+      - run: cd contracts && forge test -vv
+      - run: mkdir -p docs/security && cd contracts && forge test --gas-report > ../docs/security/gas-report.txt

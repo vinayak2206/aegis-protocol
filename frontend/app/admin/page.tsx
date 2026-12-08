@@ -8,7 +8,7 @@ import { oracleAbi, treasuryAbi } from "@/lib/abis";
 import { useEvents, usePaused } from "@/hooks/useProtocol";
 import { useSend } from "@/hooks/useSend";
 import { PageTitle, Stat, TxStatus, NeedWallet } from "@/components/ui";
-import { usd } from "@/lib/format";
+import { usd, eventLabel } from "@/lib/format";
 
 /** Every button here is a plain contract call. The CONTRACTS enforce roles; hiding a button would not be security. */
 export default function Admin() {
@@ -53,7 +53,7 @@ export default function Admin() {
         <div className="card space-y-3 lg:col-span-2">
           <div className="font-medium">Oracle operator</div>
           <select className="input" aria-label="Event" value={target} onChange={(e) => setTarget(e.target.value)}>
-            {events.map((e) => <option key={e.id} value={e.id}>{e.id.slice(0, 18)}…</option>)}
+            {events.map((e) => <option key={e.id} value={e.id}>{eventLabel(e.id)}</option>)}
           </select>
           <div className="flex flex-wrap gap-2">
             <select className="input max-w-[160px]" aria-label="Outcome" value={triggered} onChange={(e) => setTriggered(e.target.value)}><option value="true">Triggered</option><option value="false">Not triggered</option></select>

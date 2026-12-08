@@ -1,0 +1,1 @@
+Diagrams used in the whitepaper. PNGs are final; .dot files are Graphviz sources (dot -Tpng x.dot -o x.png). The architecture diagram was drawn with a Python script and is provided as PNG only. Mermaid versions: docs/architecture/architecture.md

@@ -1,0 +1,1 @@
+{"scenario":"withdrawal_pressure","requested":50000000000,"allowed":25000000000,"pool":{"nav":50000000000,"reserved":20000000000,"unearned":1300000000,"pending":0,"utilizationBps":4000,"solvent":1}}

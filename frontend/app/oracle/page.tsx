@@ -1,7 +1,7 @@
 "use client";
 import { useEvents } from "@/hooks/useProtocol";
 import { PageTitle, Badge } from "@/components/ui";
-import { when, short } from "@/lib/format";
+import { when, short, eventLabel } from "@/lib/format";
 import { EVENT_STATUS } from "@/lib/abis";
 
 export default function Oracle() {
@@ -17,7 +17,7 @@ export default function Oracle() {
             <tbody>
               {events.map((e) => (
                 <tr key={e.id} className="border-t border-navy-700">
-                  <td className="px-4 py-3 font-mono text-xs">{e.id.slice(0, 14)}…</td>
+                  <td className="px-4 py-3 font-mono text-xs">{eventLabel(e.id)}</td>
                   <td className="px-4 py-3">{EVENT_STATUS[e.status]}</td>
                   <td className="px-4 py-3">{when(e.startTime)}</td>
                   <td className="px-4 py-3">{when(e.reportDeadline)}</td>

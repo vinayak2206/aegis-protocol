@@ -1,49 +1,64 @@
 # AEGIS Protocol
 
-Parametric insurance on-chain: fully reserved liquidity, a fail-safe oracle state machine, permissionless settlement.
-**Testnet prototype. Simulated oracle. Test stablecoin. Not audited. No real funds.**
+Parametric insurance on-chain: fully reserved liquidity, a fail-safe oracle state machine and permissionless settlement.
+**Prototype: simulated, trusted oracle; test stablecoin; local chain; not audited; no real funds.**
 
-## Honest status (read first)
+## Status: what was actually run
 
 | Area | State |
 |---|---|
-| 6 contracts + MockUSDC (Solidity 0.8.24, OpenZeppelin v5) | Written. **Not yet compiled by the author of this scaffold** (no Foundry in the authoring sandbox). First step for you: `scripts/setup.sh` then `forge build`. Expect to fix a few compile errors. |
-| Foundry tests (unit, integration, 20+ attack tests, fuzz, invariants, stress) | Written, **not yet run**. Pass rate, gas and stress numbers do not exist until you run `scripts/run-all-experiments.sh`. Do not quote numbers from this README. |
-| Monte Carlo + premium table (Python) | **Run**; real output in `simulations/output/` (models the accounting rules, not the contracts). |
-| Frontend (Next.js 14, wagmi 2, viem 2) | Written, **not yet built or run**. 9 pages. |
-| Sepolia deployment | Not done. Script is ready; needs your RPC + funded test key. |
-| Slither / formal verification / audit | Not done. Do not claim them. |
+| Contracts (6 + MockUSDC, Solidity 0.8.24, OpenZeppelin v5) | Compile with `forge build`. |
+| Tests | `forge test`: **50 of 50 pass**. Forge counts the invariant suite as one test, so the source holds 53 functions (49 tests + 4 invariants), including 21 security tests in `Attacks.t.sol` (20 attack/control tests + 1 reentrancy test). |
+| Invariants | 4 invariants, 256 runs of 50 calls; activity counters in `simulations/output/invariant_activity.jsonl` (counts vary between runs). |
+| Coverage | `docs/security/coverage.txt`. Lines 68% (AegisTreasury) to 100%; branches 0% (AegisTreasury) to 92%. Known gaps. |
+| Gas and stress | `docs/security/gas-report.txt`; `simulations/stress-tests/*.json` (also in `simulations/output/`). |
+| Monte Carlo | `simulations/liquidity/monte_carlo.py`, fixed seed 20261205, reproducible. Models the accounting rules, not the contracts. |
+| Local demo | Deployed and exercised on a local Anvil chain (31337): purchase, report, finalize, settle, plus rejected attacks. |
+| Frontend | Next.js 14 + wagmi + viem, 9 pages. Built with `next build` and run in production mode against Anvil. |
+| **Not done** | Sepolia/testnet deployment, Slither static analysis, formal verification, independent audit. |
 
-## Quick start (local Anvil)
+The whitepaper (`docs/whitepaper/AEGIS_Whitepaper.pdf`) quotes these results. `scripts/verify-paper.py` compares its numbers with the evidence files.
 
+## Requirements
+Foundry (`forge`, `anvil`, `cast`), Node 18+, Git, `jq`, Python 3. On Windows use WSL (Ubuntu).
+
+## Setup (libraries are not in the repo)
 ```bash
-git init && git add -A && git commit -m "init"        # forge install needs a git repo
-./scripts/setup.sh                                     # installs forge-std + OpenZeppelin v5.0.2, builds
-cd contracts && forge test -vv                         # run everything
-anvil                                                  # terminal 1
-./scripts/local-demo.sh                                # terminal 2: deploy + seed (writes deployments/31337.json)
-cd ../frontend && cp .env.example .env.local           # paste addresses from deployments/31337.json
-npm install && npm run dev                             # http://localhost:3000
+git clone <this repo> && cd aegis-protocol
+./scripts/setup.sh            # installs forge-std and OpenZeppelin v5 into contracts/lib, then forge build
 ```
-Add Anvil to MetaMask (RPC `http://127.0.0.1:8545`, chain 31337) and import any Anvil dev key. Those keys are public; never use them elsewhere.
+No GitHub access? Download the `forge-std` v1.9.4 and `openzeppelin-contracts` v5.0.2 zips by browser and unpack them to
+`contracts/lib/forge-std` and `contracts/lib/openzeppelin-contracts`.
+`contracts/foundry.toml` may contain a laptop-specific `solc = "/home/..."` path. If so, replace it with `solc_version = "0.8.24"`.
 
-Experiments: `./scripts/run-all-experiments.sh` writes `docs/security/{test,gas,invariant,coverage}*.txt` and `simulations/output/stress_*.json` from real runs.
+## Run the tests and regenerate the evidence
+```bash
+./scripts/run-everything.sh   # build, tests, gas, invariants, coverage, Monte Carlo, then compares with the paper
+```
+Evidence lands in `docs/security/` and `simulations/`.
+
+## Run the demo (local chain)
+```bash
+./scripts/reset-demo.sh       # fresh Anvil + deploy + seed (pool 100,000; demo wallet 10,000 test USDC; one event) + self-check
+cd frontend && cp .env.example .env.local   # reset-demo.sh also writes this file
+npm install && npm run build && npm run start   # http://localhost:3000   (Windows: npm.cmd)
+./scripts/demo-oracle.sh      # time travel, oracle report, attacks, finalize (settle in the browser)
+```
+MetaMask: network `http://127.0.0.1:8545`, chain ID 31337; import Anvil account #1 (public test key printed by `anvil`).
+Anvil keeps state in memory only: after a restart run `./scripts/reset-demo.sh` again. Walkthrough: `docs/DEMO_SCRIPT.md`.
 
 ## Layout
 ```
 contracts/src      PolicyManager RiskPool OracleManager ClaimSettlement PremiumCalculator AegisTreasury interfaces/ mocks/
 contracts/test     unit/ integration/ security/ invariant/ stress/
-contracts/script   Deploy.s.sol Seed.s.sol
-frontend/          Next.js app (app/ components/ hooks/ lib/)
-simulations/       liquidity/monte_carlo.py  risk/premium_table.py  output/
-docs/              architecture/ economics/ security/ whitepaper/ DEMO_SCRIPT.md TEAM_PLAN.md
+contracts/script   Deploy.s.sol  Seed.s.sol
+frontend/          Next.js app
+simulations/       liquidity/ risk/ output/ stress-tests/
+docs/              whitepaper/ security/ diagrams/ architecture/ economics/ presentation/ DEMO_SCRIPT.md PRESENTATION_PLAN.md
+scripts/           setup, run-everything, reset-demo, demo-oracle, verify-paper, make-submission-zip
+deployments/       31337.json (local addresses)
 ```
 
-## Design decisions worth defending
-1. **LP shares are ERC-4626** (OpenZeppelin) with NAV as `totalAssets()` and solvency-limited `maxWithdraw`.
-2. **100% reservation** of coverage; unearned premium is never counted as backing.
-3. **Accounting is booked in the same transaction that makes an outcome final** and LP withdrawals freeze while any outcome is public but unresolved. This closes exit-before-loss.
-4. **Pull-based, per-policy settlement.** No loops, so one bad recipient cannot block others.
-5. **Roles live in one place** (`AegisTreasury`). Guardian can pause but not unpause.
-
-Docs: `docs/architecture/architecture.md`, `docs/economics/accounting.md`, `docs/security/threat-model.md`, `docs/whitepaper/whitepaper.md`, `docs/DEMO_SCRIPT.md`, `docs/TEAM_PLAN.md`.
+## Known limitations
+The reporter is trusted and simulated. The demo gives all operator roles to one key. The protocol fee is not refunded on voided
+policies. Frontend dependencies have known advisories (demo only). See Section 11 of the whitepaper for the full list.

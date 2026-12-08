@@ -12,81 +12,73 @@ InvariantsTest invariants:
 ╭----------+----------------+-------+---------+----------╮
 | Contract | Selector       | Calls | Reverts | Discards |
 +========================================================+
-| Handler  | buy            | 1542  | 0       | 0        |
+| Handler  | buy            | 1374  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | deposit        | 1595  | 0       | 0        |
+| Handler  | deposit        | 1252  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | finalize       | 1607  | 0       | 0        |
+| Handler  | finalize       | 1278  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | report         | 1572  | 0       | 0        |
+| Handler  | report         | 1265  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | settle         | 1597  | 0       | 0        |
+| Handler  | resolveEvent   | 1292  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | voidUnreported | 1620  | 0       | 0        |
+| Handler  | settle         | 1218  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | warp           | 1616  | 0       | 0        |
+| Handler  | voidEvent      | 1293  | 0       | 0        |
 |----------+----------------+-------+---------+----------|
-| Handler  | withdraw       | 1651  | 0       | 0        |
+| Handler  | voidUnreported | 1273  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | warp           | 1269  | 0       | 0        |
+|----------+----------------+-------+---------+----------|
+| Handler  | withdraw       | 1286  | 0       | 0        |
 ╰----------+----------------+-------+---------+----------╯
 
 Logs:
-  Bound result 990604801
-  Bound result 10000001
-  Bound result 49999000005
-  Bound result 49999001381
-  Bound result 10000000
-  Bound result 8000
+  Bound result 29176353560
+  Bound result 990008001
+  Bound result 990008001
+  Bound result 2614903958
+  Bound result 20
+  Bound result 990050001
+  Bound result 1000
+  Bound result 33333251681
+  Bound result 38400
+  Bound result 500
+  Bound result 30410690600
+  Bound result 49999009501
+  Bound result 1
+  Bound result 2439649222
   Bound result 100
-  Bound result 719189674
-  Bound result 2000
-  Bound result 49999003601
-  Bound result 6400
   Bound result 2
-  Bound result 545678087
-  Bound result 49999007317
-  Bound result 86400
-  Bound result 10000001
-  Bound result 991000001
-  Bound result 309258926
-  Bound result 1980
-  Bound result 49999010001
-  Bound result 49999000927
-  Bound result 10000000
-  Bound result 3
+  Bound result 1
+  Bound result 4757
+  Bound result 3600
+  Bound result 5314
+  Bound result 136000
+  Bound result 990005551
+  Bound result 29309516339
+  Bound result 8578
+  Bound result 150400
+  Bound result 500
   Bound result 50000000000
-  Bound result 14399270871
-  Bound result 49999000241
-  Bound result 13000
-  Bound result 2
-  Bound result 990172801
-  Bound result 2
-  Bound result 240
-  Bound result 990001279
-  Bound result 40000000000
-  Bound result 10000001
-  Bound result 3041954472
-  Bound result 44272283661
-  Bound result 7633025971
-  Bound result 86400
-  Bound result 990005001
-  Bound result 599999940
-  Bound result 49999000007
-  Bound result 49999050001
-  Bound result 10
-  Bound result 49999009769
-  Bound result 826074472
-  Bound result 992592001
-  Bound result 49999001001
-  Bound result 10513
-  Bound result 10000
+  Bound result 147200
+  Bound result 50000
+  Bound result 147200
+  Bound result 500
+  Bound result 2385
   Bound result 49999000011
-  Bound result 36507209554
-  Bound result 30000
-  Bound result 50000000000
+  Bound result 990009501
+  Bound result 1000000000
+  Bound result 670108650
+  Bound result 263
   Bound result 86400
-  Bound result 106390
-  Bound result 12968
+  Bound result 500
+  Bound result 10000000
+  Bound result 990000021
+  Bound result 660789290
+  Bound result 423622726
+  Bound result 990000101
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.04s (2.03s CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.90s (1.89s CPU time)
 
-Ran 1 test suite in 2.04s (2.04s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 1.90s (1.90s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

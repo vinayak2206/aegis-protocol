@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; nodesep=0.7; ranksep=0.65;
+ graph [fontname="DejaVu Sans", dpi=200, bgcolor="white", pad=0.15]; node [fontname="DejaVu Sans", fontsize=11, style="filled,rounded", shape=box, fillcolor="#e6f4f1", color="#0f766e", fontcolor="#0b1526", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9.5, color="#475569", fontcolor="#334155"];
+ S [shape=circle, label="", width=0.15, fillcolor="#0b1526", color="#0b1526"];
+ Reg [label="Registered"]; Rep [label="Reported"]; Dis [label="Disputed", fillcolor="#fff1d6", color="#b45309"];
+ Fin [label="Finalized  (terminal)", fillcolor="#c9ebe5", penwidth=2]; Voi [label="Voided  (terminal)", fillcolor="#fde2e2", color="#b91c1c", penwidth=2];
+ S -> Reg [label="  registerEvent (EVENT_ADMIN)"];
+ Reg -> Rep [label="  submitReport (REPORTER),\n  only between start and deadline"];
+ Rep -> Fin [label="  finalize (anyone) after the\n  dispute window; blocked while paused"];
+ Rep -> Dis [label="  dispute (DISPUTER)\n  inside the window"];
+ Dis -> Fin [label="  resolveDispute (RESOLVER)"];
+ Dis -> Voi [label="  resolveDispute(void)"];
+ Reg -> Voi [label="  voidIfUnreported (anyone)\n  after deadline + grace", style=dashed];
+ Rep -> Voi [label="  emergencyVoid (GUARDIAN)\n  any non-final state", style=dashed];
+}

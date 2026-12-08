@@ -1,0 +1,16 @@
+digraph G { rankdir=LR; nodesep=0.45; ranksep=0.7;
+ graph [fontname="DejaVu Sans", dpi=200, bgcolor="white", pad=0.15]; node [fontname="DejaVu Sans", fontsize=11, style="filled,rounded", shape=box, fillcolor="#e6f4f1", color="#0f766e", fontcolor="#0b1526", penwidth=1.2]; edge [fontname="DejaVu Sans", fontsize=9.5, color="#475569", fontcolor="#334155"];
+ LP [label="LP deposit", fillcolor="#eef2f7", color="#64748b"];
+ BUY [label="Policy purchase\ncoverage c,\npays risk premium r + fee", fillcolor="#eef2f7", color="#64748b"];
+ NAV [label="NAV (LP-owned)\n= C - U - P", fillcolor="#c9ebe5", penwidth=2.2];
+ U [label="U  unearned premium\n(held, not LP-owned)", fillcolor="#fff1d6", color="#b45309"];
+ L [label="L  reserved liabilities\n= 100% of coverage c", fillcolor="#fff1d6", color="#b45309"];
+ TR [label="Treasury (fee)", fillcolor="#fde9c9", color="#b45309"];
+ P [label="P  pending payouts\n(claims and refunds)", fillcolor="#fde2e2", color="#b91c1c"];
+ OUT [label="Policy holder", fillcolor="#eef2f7", color="#64748b"];
+ LP -> NAV [label="mint shares"];
+ BUY -> U [label="r"]; BUY -> L [label="reserve c, only if\nL + c <= 80% of NAV"]; BUY -> TR [label="fee"];
+ U -> NAV [label="event resolved\n(triggered or not):\nr becomes LP-owned"];
+ L -> P [label="triggered:\nc owed to holder"]; U -> P [label="voided:\nr refunded", style=dashed];
+ P -> OUT [label="settle:\ntransfer"];
+}
